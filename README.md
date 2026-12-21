@@ -1,81 +1,64 @@
 # Zoooki Collabs V2
 
-A modern, Vercel-ready remake of the Zoooki Collabs VTuber merchandise & Stripe Checkout storefront.
+A modern, Vercel-ready remake of the [Zoooki Collabs](https://github.com/sceiiya/zoooki-payments) VTuber merchandise storefront with Stripe Checkout.
+
+**Live demo:** https://zoooki-collabs-v2.vercel.app
+
+## Key Features
+
+- **Product catalog:** HoloAdvent Mystique merch items (T-shirt, notebook set, acrylic standee, keychain, hoodie)
+- **Shopping cart (`/cart`):** add items, adjust quantities, persisted in `localStorage`
+- **Checkout (`/checkout`):** creates a Stripe Checkout session through `/api/checkout` when `STRIPE_SECRET_KEY` is set, and falls back to a local demo checkout when it is not (or if Stripe returns an error)
+- **Order result pages:** `/success` and `/cancel`
+- **Info pages:** `/about` and `/contacts`
+- **Routing:** `/` and `/home` redirect to `/campaign`
+- **Responsive, mobile-first design**
 
 ## Tech Stack
 
-- **React 19** with TypeScript
-- **Vite 6** for fast builds and HMR
-- **Tailwind CSS v4** for modern styling
-- **React Router v7** for navigation
-- **Stripe Checkout** with demo mode fallback
+- React 19 + TypeScript
+- Vite
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- React Router DOM v7
+- React Context for cart state
+- React Icons
+- Vercel Serverless Functions (`@vercel/node`) in `api/`
+- Stripe Node SDK
+- oxlint for linting
 
-## Features
+## Environment Variables
 
-- **Full Product Catalog**: 5 exclusive HoloAdvent Mystique Merch items
-  - Radiant Embrace Tee (T-shirt)
-  - Whimsical Tales: Shiori's Chronicles Notebook Set
-  - Twins' Playful Enchantment (Acrylic Standee)
-  - Bimbo's Charm (Keychain)
-  - Shiorin's Innocent Embrace (Hoodie)
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `STRIPE_SECRET_KEY` | Optional | Stripe secret key used by `/api/checkout` for real Checkout sessions. If unset, checkout runs in demo mode. |
 
-- **Shopping Cart**: Add items, adjust quantities, localStorage persistence
-- **Checkout Flow**: 
-  - Real Stripe Checkout when `STRIPE_SECRET_KEY` is configured
-  - Smooth demo checkout when no Stripe key is set
-- **Order Management**: Local order history with status tracking
-- **Responsive Design**: Mobile-first, works on all devices
+## Local Development
 
-## Pages
-
-- `/` / `/campaign` - Home page with hero and products
-- `/about` - About Zoooki Collabs
-- `/contacts` - Contact information
-- `/cart` - Shopping cart
-- `/checkout` - Checkout form
-- `/success` - Order confirmation
-- `/cancel` - Order cancelled
-
-## Development
+Requires Node.js 18+ and pnpm. To run the `/api` serverless functions locally, use the Vercel CLI (`npx vercel dev`).
 
 ```bash
-# Install dependencies
+git clone https://github.com/sceiiya/zoooki-collabs-v2.git
+cd zoooki-collabs-v2
+git checkout prime
+
 pnpm install
-
-# Start dev server
 pnpm dev
-
-# Build for production
-pnpm build
-
-# Preview production build
-pnpm preview
 ```
+
+## Scripts
+
+| Script | Command | Description |
+|--------|---------|-------------|
+| `pnpm dev` | `vite` | Start the development server |
+| `pnpm build` | `tsc -b && vite build` | Type-check and build to `dist/` |
+| `pnpm preview` | `vite preview` | Preview the production build |
+| `pnpm lint` | `oxlint` | Run the linter |
 
 ## Deployment
 
-This app is configured for Vercel deployment with:
-
-- `vercel.json` for SPA routing and API rewrites
-- Serverless API functions in `/api`
-- Static assets properly cached
-
-### Environment Variables
-
-| Variable | Description |
-|----------|-------------|
-| `STRIPE_SECRET_KEY` | (Optional) Stripe secret key for real payments. If not set, demo mode is used. |
+Deployed on Vercel. `vercel.json` keeps `/api/*` routed to the serverless functions, rewrites all other paths to `index.html` for client-side routing, and sets cache headers for API responses and images.
 
 ## Credits
 
-- **Design & Development**: [Sceiiya](https://github.com/sceiiya)
-- **Artists**:
-  - E G G ([@zero0ix](https://twitter.com/zero0ix))
-  - saiha ([@318_Saiha](https://twitter.com/318_Saiha))
-  - Q12 ([@q12_flamingo](https://twitter.com/q12_flamingo))
-  - Decrilus ([@decrilus](https://twitter.com/decrilus))
-  - 魚 ([@sakanaillusts](https://twitter.com/sakanaillusts))
-
-## License
-
-This project is a remake of [sceiiya/zoooki-payments](https://github.com/sceiiya/zoooki-payments).
+- Design and development: [Sceiiya](https://github.com/sceiiya)
+- Artists: E G G ([@zero0ix](https://twitter.com/zero0ix)), saiha ([@318_Saiha](https://twitter.com/318_Saiha)), Q12 ([@q12_flamingo](https://twitter.com/q12_flamingo)), Decrilus ([@decrilus](https://twitter.com/decrilus)), 魚 ([@sakanaillusts](https://twitter.com/sakanaillusts))
