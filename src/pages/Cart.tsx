@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { FaTrash, FaMinus, FaPlus } from 'react-icons/fa';
 import { useCartContext } from '../context/CartContext';
-import Footer from '../components/Footer';
+import PageMeta from '../components/PageMeta';
+import { PAGE_SEO } from '../seo/pages';
 
 export default function Cart() {
   const { getCartProducts, updateQuantity, removeFromCart, getTotal, itemCount } =
@@ -13,7 +14,7 @@ export default function Cart() {
   if (itemCount === 0) {
     return (
       <>
-        <title>Your Bag | Zoooki Collabs</title>
+        <PageMeta {...PAGE_SEO.cart} />
         <div className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-main-blue/20 to-white flex items-center justify-center">
           <div className="text-center">
             <h1 className="font-grotesk text-3xl font-bold text-main-text mb-4">
@@ -30,14 +31,13 @@ export default function Cart() {
             </Link>
           </div>
         </div>
-        <Footer />
       </>
     );
   }
 
   return (
     <>
-      <title>Your Bag | Zoooki Collabs</title>
+      <PageMeta {...PAGE_SEO.cart} />
       <div className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-main-blue/20 to-white py-8">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="font-grotesk text-3xl sm:text-4xl font-black text-main-text mb-8">
@@ -122,7 +122,6 @@ export default function Cart() {
           </div>
         </div>
       </div>
-      <Footer />
     </>
   );
 }

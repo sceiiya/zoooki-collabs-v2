@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { FaCreditCard, FaLock, FaArrowLeft } from 'react-icons/fa';
 import { useCartContext } from '../context/CartContext';
-import Footer from '../components/Footer';
+import PageMeta from '../components/PageMeta';
+import { PAGE_SEO } from '../seo/pages';
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -67,7 +68,7 @@ export default function Checkout() {
   if (itemCount === 0) {
     return (
       <>
-        <title>Checkout | Zoooki Collabs</title>
+        <PageMeta {...PAGE_SEO.checkout} />
         <div className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-main-pink/20 to-white flex items-center justify-center">
           <div className="text-center">
             <h1 className="font-grotesk text-3xl font-bold text-main-text mb-4">
@@ -84,16 +85,16 @@ export default function Checkout() {
             </Link>
           </div>
         </div>
-        <Footer />
       </>
     );
   }
 
   return (
     <>
-      <title>Checkout | Zoooki Collabs</title>
+      <PageMeta {...PAGE_SEO.checkout} />
       <div className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-main-pink/20 to-white py-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="sr-only">Checkout</h1>
           <Link
             to="/cart"
             className="inline-flex items-center gap-2 text-main-text hover:text-fuwa transition-colors mb-6"
@@ -302,7 +303,6 @@ export default function Checkout() {
           </div>
         </div>
       </div>
-      <Footer />
     </>
   );
 }

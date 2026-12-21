@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { FaTimesCircle, FaShoppingBag, FaHome } from 'react-icons/fa';
-import Footer from '../components/Footer';
+import PageMeta from '../components/PageMeta';
+import { PAGE_SEO } from '../seo/pages';
 
 export default function Cancel() {
   return (
     <>
-      <title>Order Cancelled | Zoooki Collabs</title>
-      <meta name="description" content="Your order has been cancelled." />
+      <PageMeta {...PAGE_SEO.cancel} />
 
       <div className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-red-50 to-white py-16">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -50,8 +50,6 @@ export default function Cancel() {
           </div>
         </div>
       </div>
-
-      <Footer />
     </>
   );
 }
