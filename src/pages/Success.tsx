@@ -3,7 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { FaCheckCircle, FaHome, FaReceipt } from 'react-icons/fa';
 import { useCartContext } from '../context/CartContext';
 import type { Order } from '../types';
-import Footer from '../components/Footer';
+import PageMeta from '../components/PageMeta';
+import { getSuccessSeo } from '../seo/pages';
 
 export default function Success() {
   const [searchParams] = useSearchParams();
@@ -28,11 +29,7 @@ export default function Success() {
 
   return (
     <>
-      <title>Order Successful! | Zoooki Collabs</title>
-      <meta
-        name="description"
-        content="Successful payment and order now processing."
-      />
+      <PageMeta {...getSuccessSeo(searchParams.toString())} />
 
       <div className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-green-50 to-white py-16">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -147,8 +144,6 @@ export default function Success() {
           </div>
         </div>
       </div>
-
-      <Footer />
     </>
   );
 }

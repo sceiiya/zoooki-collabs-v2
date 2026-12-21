@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /success
+Disallow: /cancel
+
+Sitemap: https://zoooki-collabs-v2.vercel.app/sitemap.xml

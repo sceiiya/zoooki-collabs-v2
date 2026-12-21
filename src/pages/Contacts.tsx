@@ -1,27 +1,24 @@
 import { FaTwitter, FaGithub, FaEnvelope } from 'react-icons/fa';
-import Footer from '../components/Footer';
+import PageMeta from '../components/PageMeta';
+import { PAGE_SEO } from '../seo/pages';
 
 export default function Contacts() {
   return (
     <>
-      <title>Contacts | Zoooki Collabs</title>
-      <meta
-        name="description"
-        content="For customer concerns and partnership proposal, please contact Zooki collabs with the information on this page."
-      />
-      
+      <PageMeta {...PAGE_SEO.contacts} />
+
       <div className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-main-pink/30 to-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <h1 className="font-grotesk text-4xl sm:text-5xl font-black text-main-text mb-8">
             Contact Us
           </h1>
-          
+
           <div className="space-y-6 font-nunito text-lg text-main-text/90">
             <p>
               Have questions about your order? Want to collaborate with us?
               We'd love to hear from you!
             </p>
-            
+
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-white rounded-xl p-6 shadow-lg">
                 <h2 className="font-grotesk text-2xl font-bold text-main-text mb-4">
@@ -49,7 +46,7 @@ export default function Contacts() {
                   </li>
                 </ul>
               </div>
-              
+
               <div className="bg-white rounded-xl p-6 shadow-lg">
                 <h2 className="font-grotesk text-2xl font-bold text-main-text mb-4">
                   Business Inquiries
@@ -77,7 +74,7 @@ export default function Contacts() {
                 </ul>
               </div>
             </div>
-            
+
             <div className="bg-main-blue/30 rounded-xl p-6 mt-8">
               <h2 className="font-grotesk text-2xl font-bold text-main-text mb-4">
                 Response Times
@@ -91,8 +88,6 @@ export default function Contacts() {
           </div>
         </div>
       </div>
-      
-      <Footer />
     </>
   );
 }
